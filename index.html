@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tag-A-Tail — Giving Pets Their Own Identity</title>
+  <meta name="description"
+    content="Tag-A-Tail is a pet tech platform uniting pet lovers, owners, and caregivers. Adopt pets, connect with communities, and celebrate every tail.">
+  <meta property="og:title" content="Tag-A-Tail — Giving Pets Their Own Identity">
+  <meta property="og:description"
+    content="A community-driven social platform for pet adoption, services, and animal welfare.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+</head>
+
+<body>
+
+  <!-- Global Noise Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Global Dynamic Mesh Background -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="mesh-blob mesh-blob-1"></div>
+    <div class="mesh-blob mesh-blob-2"></div>
+    <div class="mesh-blob mesh-blob-3"></div>
+  </div>
+
+  <!-- Custom Cursor Removed -->
+
+  <!-- ========= ANIMAL MODE SIDEBAR ========= -->
+  <div class="animal-mode-grid" id="animalModeGrid">
+    <!-- Universal / Neutral Mode -->
+    <button class="animal-mode-card" data-animal="neutral" aria-label="Switch to Universal Mode">
+      <span class="animal-mode-emoji">🌐</span>
+      <span class="animal-mode-tooltip">Universal</span>
+    </button>
+
+    <div class="dock-divider"></div>
+
+    <button class="animal-mode-card" data-animal="dog" aria-label="Switch to Dog Mode">
+      <span class="animal-mode-emoji">🐕</span>
+      <span class="animal-mode-tooltip">Dog Mode</span>
+    </button>
+    <button class="animal-mode-card" data-animal="cat" aria-label="Switch to Cat Mode">
+      <span class="animal-mode-emoji">🐈</span>
+      <span class="animal-mode-tooltip">Cat Mode</span>
+    </button>
+    <button class="animal-mode-card" data-animal="bird" aria-label="Switch to Bird Mode">
+      <span class="animal-mode-emoji">🦜</span>
+      <span class="animal-mode-tooltip">Bird Mode</span>
+    </button>
+    <button class="animal-mode-card" data-animal="fish" aria-label="Switch to Fish Mode">
+      <span class="animal-mode-emoji">🐠</span>
+      <span class="animal-mode-tooltip">Fish Mode</span>
+    </button>
+    <button class="animal-mode-card" data-animal="rabbit" aria-label="Switch to Rabbit Mode">
+      <span class="animal-mode-emoji">🐇</span>
+      <span class="animal-mode-tooltip">Rabbit Mode</span>
+    </button>
+    <button class="animal-mode-card" data-animal="horse" aria-label="Switch to Horse Mode">
+      <span class="animal-mode-emoji">🐎</span>
+      <span class="animal-mode-tooltip">Horse Mode</span>
+    </button>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#hero" class="logo" aria-label="Tag-A-Tail Home">
+        <span class="logo-text"
+          style="display:flex; align-items:baseline; font-family:var(--font-heading); font-weight:800; letter-spacing:-0.02em;">
+          <span style="color:var(--color-primary-dark);">Tag</span>
+          <span
+            style="color:var(--color-text-muted); font-size:0.65em; font-weight:700; margin:0 6px; opacity:0.7;">A</span>
+          <span style="color:var(--color-primary); display:flex; align-items:baseline;">
+            Tail
+          </span>
+        </span>
+        <span class="nav-mode-indicator" id="navModeIndicator">🐕</span>
+      </a>
+      <div class="navbar-links" id="navLinks">
+        <a href="#solution">Features</a>
+        <a href="#accounts">Accounts</a>
+        <a href="#adoption">Adoption</a>
+        <a href="#tagging">Tagging</a>
+        <a href="#cta" class="btn btn-primary btn-sm">Join Waitlist</a>
+      </div>
+      <div class="navbar-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========= SECTION 1: HERO ========= -->
+  <section id="hero">
+
+    <div class="hero-content reveal">
+      <div class="hero-logo">
+        <div class="logo" aria-hidden="true">
+          <span class="logo-text"
+            style="font-size:clamp(2.8rem,6vw,4.5rem); display:flex; align-items:baseline; font-family:var(--font-heading); font-weight:800; letter-spacing:-0.02em;">
+            <span style="color:var(--color-primary-dark);">Tag</span>
+            <span
+              style="color:var(--color-text-muted); font-size:0.65em; font-weight:700; margin:0 8px; opacity:0.7;">A</span>
+            <span style="color:var(--color-primary); display:flex; align-items:baseline;">
+              Tail
+            </span>
+          </span>
+        </div>
+      </div>
+      <h1 class="hero-tagline">
+        Giving Pets Their Own <span class="highlight">Identity</span>
+      </h1>
+      <p class="hero-description">
+        We believe every pet deserves a caring community, a safe home, and a meaningful connection. Join the platform
+        that unites pet lovers worldwide.
+      </p>
+      <div style="display: flex; justify-content: center; margin-bottom: var(--space-6);">
+        <div
+          style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px); padding: 0.75rem 1.5rem; border-radius: 100px; display: inline-block;">
+          <p style="margin: 0; font-size: 0.95rem; font-weight: 500; color: inherit; letter-spacing: 0.2px;">
+            <span style="margin-right: 6px;">💡</span> <strong>Concept Overview:</strong> This website is an interactive
+            presentation of the Tag-A-Tail vision (under work), not the active platform.
+          </p>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="#cta" class="btn btn-primary btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          Join the Waitlist
+        </a>
+        <a href="#solution" class="btn btn-outline btn-lg">Explore the Vision</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= ANIMAL MODE SELECTOR ========= -->
+  <section id="animal-mode" class="animal-mode-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">🐾 Choose Your Mode</div>
+        <h2>One Platform. <span class="text-gradient">Every Animal.</span></h2>
+        <p>Tag-A-Tail adapts to your world. Click an animal below and watch the entire platform transform — features,
+          content, and community, all personalized to your companion.</p>
+      </div>
+
+
+
+      <!-- Mode Preview Panel -->
+      <div class="animal-mode-preview reveal" id="animalModePreview">
+        <div class="mode-preview-glass">
+          <div class="mode-preview-header">
+            <div class="mode-preview-badge" id="modeBadge">
+              <span class="mode-emoji" id="modeEmoji">🐕</span>
+              <span class="mode-name" id="modeName">Dog Mode</span>
+            </div>
+            <div class="mode-preview-status">Active</div>
+          </div>
+          <h3 class="mode-preview-title" id="modeTitle">Every wag tells a story</h3>
+          <p class="mode-preview-desc" id="modeDesc">Your feed fills with dog-centric content — breed tips, training
+            advice, nearby dog parks, playdate matchmaking, and adoption drives. The community, services, and AI
+            assistant all speak fluent woof.</p>
+          <div class="mode-features" id="modeFeatures">
+            <div class="mode-feature-pill">🦴 Breed Matching</div>
+            <div class="mode-feature-pill">🏞️ Dog Parks Nearby</div>
+            <div class="mode-feature-pill">🎾 Playdate Finder</div>
+            <div class="mode-feature-pill">🐕‍🦺 Training Tips</div>
+          </div>
+
+          <!-- Species Spotlight -->
+          <div class="species-spotlight" id="speciesSpotlight" style="display: none; margin-top: var(--space-6);">
+            <h4 style="margin-bottom: var(--space-4); font-size: var(--fs-h4);">Species Spotlight</h4>
+            <div class="species-grid" id="speciesGrid"
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4);">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 2: THE PROBLEM ========= -->
+  <section id="problem">
+    <div class="container">
+      <div class="problem-grid">
+        <div class="problem-text reveal-left">
+          <div class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            The Problem
+          </div>
+          <h2 id="problemTitle">Pets Deserve <span class="text-gradient">Better</span></h2>
+          <p id="problemDesc">Millions of animals lack proper care, identification, and community support. Pet services
+            are fragmented, stray animals go untracked, and pet lovers have no unified platform to connect.</p>
+          <div class="stats-row stagger-children">
+            <div class="stat-item">
+              <div class="stat-number" id="statValue1" data-target="70">0</div>
+              <div class="stat-label" id="statLabel1">Million Strays</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="statValue2" data-target="10">0</div>
+              <div class="stat-label" id="statLabel2">% Get Vet Care</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="statValue3" data-target="0">0</div>
+              <div class="stat-label" id="statLabel3">Unified Platforms</div>
+            </div>
+          </div>
+        </div>
+        <div class="problem-image reveal-right">
+          <img src="assets/images/stray_animal_cinematic.png"
+            alt="A cinematic photograph of a hopeful stray puppy sitting on an urban sidewalk" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 3: THE SOLUTION ========= -->
+  <section id="solution" class="section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">💡 The Solution</div>
+        <h2>One Platform. <span class="text-gradient">Every Pet Need.</span></h2>
+        <p>Tag-A-Tail brings together adoption, social networking, services, community, and animal tracking into a
+          single, compassionate ecosystem.</p>
+      </div>
+      <div class="orbit-container reveal-scale" id="orbitDiagram">
+        <div class="orbit-ring-bg"></div>
+        <div class="orbit-center">
+          <span>Tag-A-<br>Tail</span>
+        </div>
+        <div class="orbit-ring-wrapper" id="orbitRing">
+          <!-- Nodes positioned via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 4: ACCOUNT TYPES ========= -->
+  <section id="accounts">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">👥 Find Your Role</div>
+        <h2>Everyone Has a Place in <span class="text-gradient">Tag-A-Tail</span></h2>
+        <p>Whether you're a pet parent, an animal lover, a vet, or a service provider — there's an account type crafted
+          just for you.</p>
+      </div>
+      <div class="accounts-container reveal">
+        <!-- Individual Accounts Group -->
+        <div class="accounts-group">
+          <div class="group-header">
+            <span class="group-icon">🧑</span>
+            <div class="group-title">
+              <h3>Individual Accounts</h3>
+              <p>For pet lovers, pet parents, and animal caretakers.</p>
+            </div>
+          </div>
+          <div class="accounts-flex">
+            <div class="account-card">
+              <div class="account-icon">🐕</div>
+              <h4>Pet Parents</h4>
+              <p>Create single or multiple pet accounts, share their content, access all platform services, and build
+                your pet's digital identity.</p>
+              <span class="badge">Can create Pet Accounts</span>
+            </div>
+            <div class="account-card">
+              <div class="account-icon">❤️</div>
+              <h4>Pet Lovers</h4>
+              <p>Don't own a pet? No problem. Enjoy content, feed strays, contribute to the community, or discover your
+                future companion.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Project Card (Homeless Animals) -->
+        <div class="accounts-featured">
+          <div class="account-card golden-border">
+            <div class="featured-badge">OUR MISSION</div>
+            <div class="account-icon">🏷️</div>
+            <h4>Homeless Animals</h4>
+            <p>Create profiles for stray animals you care for — with QR-coded collars, vaccination reports, nature
+              details, and local area info. Anyone can scan and learn about them.</p>
+            <span class="badge">🏅 Animal Caretaker Badge</span>
+          </div>
+        </div>
+
+        <!-- Business Accounts Group -->
+        <div class="accounts-group">
+          <div class="group-header">
+            <span class="group-icon">🏢</span>
+            <div class="group-title">
+              <h3>Business Accounts</h3>
+              <p>For service providers and veterinarians.</p>
+            </div>
+          </div>
+          <div class="accounts-flex">
+            <div class="account-card">
+              <div class="account-icon">🛎️</div>
+              <h4>Pet Service Providers</h4>
+              <p>Offer grooming, training, boarding, walking, or any pet service. We help you find clients locally and
+                online.</p>
+              <span class="badge">Find Local & Online Clients</span>
+            </div>
+            <div class="account-card">
+              <div class="account-icon">👨‍⚕️</div>
+              <h4>Vet Accounts</h4>
+              <p>Register your veterinary practice with your expertise. Connect with pet parents locally or globally.
+              </p>
+              <span class="badge">Global & Local Matching</span>
+            </div>
+          </div>
+          <div class="account-note">
+            <p>💡 Business accounts can also create content, manage pet accounts, and register stray animals — just like
+              individual users!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 5: SOCIAL FEED ========= -->
+  <section id="social" class="section-alt">
+    <div class="container">
+      <div class="social-grid">
+        <div class="social-text reveal-left">
+          <div class="section-label">📱 Social Media</div>
+          <h2>Your Pet's Own <span class="text-gradient">Community</span></h2>
+          <p>A feed built for pets — not people. Share your pet's world, discover adorable content, and connect with
+            fellow animal enthusiasts around the globe.</p>
+          <div class="feed-toggle-grid">
+            <!-- Local Feed -->
+            <div class="feed-toggle-card" id="toggleLocalFeed">
+              <div class="feed-toggle-header">
+                <span class="feed-toggle-icon">📍</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <h4>Local Feed</h4>
+              <p class="text-muted">Content from people you follow and your local area.</p>
+            </div>
+            <!-- Global Trending -->
+            <div class="feed-toggle-card" id="toggleGlobalTrending">
+              <div class="feed-toggle-header">
+                <span class="feed-toggle-icon">🌍</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <h4>Global Trending</h4>
+              <p class="text-muted">The most viral and heartwarming pet content worldwide.</p>
+            </div>
+            <!-- Friend's Pets -->
+            <div class="feed-toggle-card" id="toggleFriendsPets">
+              <div class="feed-toggle-header">
+                <span class="feed-toggle-icon">🐾</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <h4>Friend's Pets</h4>
+              <p class="text-muted">See what your friends' pets are up to — adorable updates daily.</p>
+            </div>
+            <!-- Direct Chat -->
+            <div class="feed-toggle-card" id="toggleDirectChat">
+              <div class="feed-toggle-header">
+                <span class="feed-toggle-icon">💬</span>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <h4>Direct Chat</h4>
+              <p class="text-muted">Message pet parents, arrange playdates, ask advice.</p>
+            </div>
+          </div>
+        </div>
+        <div class="phone-wrapper reveal-right">
+          <div class="phone-mockup" id="phoneMockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-content active" id="screenLocal">
+                <div class="feed-scroll" id="feedScrollLocal">
+                  <div class="feed-post"><img src="assets/images/pet_1.png" alt="Golden retriever">
+                    <div class="post-info">
+                      <div class="post-user">@max_the_golden</div>
+                      <div class="post-caption">Park day is the best day! 🌿🐕</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 2.4k</span><span>💬 186</span><span>🔗 Share</span></div>
+                  </div>
+                  <div class="feed-post"><img src="assets/images/pet_2.png" alt="Tabby cat">
+                    <div class="post-info">
+                      <div class="post-user">@whiskers.daily</div>
+                      <div class="post-caption">Caught mid-yawn. You're welcome 😸</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 1.8k</span><span>💬 92</span><span>🔗 Share</span></div>
+                  </div>
+                  <div class="feed-post"><img src="assets/images/pet_3.png" alt="Husky">
+                    <div class="post-info">
+                      <div class="post-user">@arctic.paws</div>
+                      <div class="post-caption">Those eyes could melt an iceberg 💙❄️</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 5.1k</span><span>💬 304</span><span>🔗 Share</span></div>
+                  </div>
+                  <div class="feed-post"><img src="assets/images/pet_4.png" alt="Persian cat">
+                    <div class="post-info">
+                      <div class="post-user">@princess.fluff</div>
+                      <div class="post-caption">Royal nap time 👑✨</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 3.2k</span><span>💬 211</span><span>🔗 Share</span></div>
+                  </div>
+                  <!-- Duplicate for seamless scroll -->
+                  <div class="feed-post"><img src="assets/images/pet_1.png" alt="Golden retriever">
+                    <div class="post-info">
+                      <div class="post-user">@max_the_golden</div>
+                      <div class="post-caption">Park day is the best day! 🌿🐕</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 2.4k</span><span>💬 186</span><span>🔗 Share</span></div>
+                  </div>
+                  <div class="feed-post"><img src="assets/images/pet_2.png" alt="Tabby cat">
+                    <div class="post-info">
+                      <div class="post-user">@whiskers.daily</div>
+                      <div class="post-caption">Caught mid-yawn. You're welcome 😸</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 1.8k</span><span>💬 92</span><span>🔗 Share</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen-content" id="screenGlobal">
+                <div class="feed-scroll" id="feedScrollGlobal"
+                  style="animation-direction: reverse; animation-duration: 25s;">
+                  <div class="feed-post"><img src="assets/images/pet_bird.png" alt="Parrot">
+                    <div class="post-info">
+                      <div class="post-user">@tropical.feathers</div>
+                      <div class="post-caption">Morning songs! 🦜🎵</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 8.9k</span><span>💬 412</span><span>🔗 Share</span></div>
+                  </div>
+                  <div class="feed-post"><img src="assets/images/pet_rabbit.png" alt="Rabbit">
+                    <div class="post-info">
+                      <div class="post-user">@hop.to.it</div>
+                      <div class="post-caption">Garden explorations 🥕🐇</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 12.1k</span><span>💬 890</span><span>🔗 Share</span></div>
+                  </div>
+                  <div class="feed-post"><img src="assets/images/pet_4.png" alt="Persian cat">
+                    <div class="post-info">
+                      <div class="post-user">@princess.fluff</div>
+                      <div class="post-caption">So much fluff! 👑✨</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 15.3k</span><span>💬 1.2k</span><span>🔗 Share</span></div>
+                  </div>
+                  <!-- Duplicate -->
+                  <div class="feed-post"><img src="assets/images/pet_bird.png" alt="Parrot">
+                    <div class="post-info">
+                      <div class="post-user">@tropical.feathers</div>
+                      <div class="post-caption">Morning songs! 🦜🎵</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 8.9k</span><span>💬 412</span><span>🔗 Share</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen-content" id="screenFriends">
+                <div class="feed-scroll" id="feedScrollFriends" style="animation-duration: 22s;">
+                  <div class="feed-post"><img src="assets/images/pet_3.png" alt="Husky">
+                    <div class="post-info">
+                      <div class="post-user">@sarah_and_luna</div>
+                      <div class="post-caption">Snow day! ❄️💙</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 450</span><span>💬 32</span><span>🔗 Share</span></div>
+                  </div>
+                  <div class="feed-post"><img src="assets/images/pet_1.png" alt="Golden retriever">
+                    <div class="post-info">
+                      <div class="post-user">@dave_the_golden</div>
+                      <div class="post-caption">Fetch champ 🎾</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 380</span><span>💬 28</span><span>🔗 Share</span></div>
+                  </div>
+                  <!-- Duplicate -->
+                  <div class="feed-post"><img src="assets/images/pet_3.png" alt="Husky">
+                    <div class="post-info">
+                      <div class="post-user">@sarah_and_luna</div>
+                      <div class="post-caption">Snow day! ❄️💙</div>
+                    </div>
+                    <div class="post-actions"><span>❤️ 450</span><span>💬 32</span><span>🔗 Share</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen-content" id="screenChat">
+                <div class="chat-interface">
+                  <div class="chat-header"><span>🐾 Community Chat</span></div>
+                  <div class="chat-messages">
+                    <div class="chat-msg left">Anyone going to the park? 🐕</div>
+                    <div class="chat-msg right">Yes! Bringing Max 🎾</div>
+                    <div class="chat-msg left">Awesome, see you there!</div>
+                    <div class="chat-msg left">Is the small dog area open too?</div>
+                  </div>
+                  <div class="chat-input"><input type="text" placeholder="Type a message..." disabled><button>➤</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 6: COMMUNITY & SERVICES ========= -->
+  <section id="community">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">🤝 Community & Services</div>
+        <h2 id="commTitle">Stronger <span class="text-gradient">Together</span></h2>
+        <p id="commDesc">Build communities and get AI-powered assistance — all in one place.</p>
+      </div>
+      <div class="community-location-blurb reveal">
+        <div class="location-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg> Location-Intelligent</div>
+        <p>Tag-A-Tail automatically detects your location to connect you with the nearest neighborhood groups, city
+          hubs, and local caretakers. Your community is ready as soon as you are.</p>
+      </div>
+
+      <div class="community-distributed-container reveal">
+        <div class="communities-grid stagger-children" id="communityGrid">
+          <div class="community-card">
+            <div class="community-emoji">📍</div>
+            <h4>Local Area</h4>
+            <div class="members">2.3k members</div>
+          </div>
+          <div class="community-card">
+            <div class="community-emoji">🏙️</div>
+            <h4>City Hub</h4>
+            <div class="members">8.1k members</div>
+          </div>
+          <div class="community-card">
+            <div class="community-emoji">🐕</div>
+            <h4>Pet Owners</h4>
+            <div class="members">15k members</div>
+          </div>
+          <div class="community-card">
+            <div class="community-emoji">🫶</div>
+            <h4>Caretakers</h4>
+            <div class="members">4.7k members</div>
+          </div>
+        </div>
+
+        <div class="community-actions-row reveal">
+          <div class="community-card create-card" onclick="window.location.hash='#feedback'">
+            <div class="community-emoji">➕</div>
+            <h4>Create Your Own</h4>
+            <div class="members">Start your local community</div>
+          </div>
+        </div>
+      </div>
+      <!-- AI Chatbot Teaser -->
+      <div class="chatbot-teaser reveal">
+        <h3 class="sub-heading" style="text-align:center">🤖 AI Chat Assistant</h3>
+        <div class="chatbot-card">
+          <div class="bot-avatar">🐾</div>
+          <div class="bot-messages" id="botMessages">
+            <div class="bot-msg">Hi! 👋 I'm your Tag-A-Tail assistant. Need help finding a pet? Looking for a groomer
+              nearby? Or just curious about what breed suits you? Ask me anything!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 7: PET ADOPTION ========= -->
+  <section id="adoption" class="section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">🏠 Pet Adoption</div>
+        <h2>Every Pet Deserves a <span class="text-gradient">Home</span></h2>
+        <p>Discover pets looking for loving families. Service providers list them, individuals champion strays —
+          together, we find every pet a home.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <div class="carousel-track" id="adoptionCarousel">
+          <div class="pet-card"
+            onclick="openProfileModal('Buddy', 'Golden Retriever · 2 yrs', 'Mumbai, India', 'assets/images/pet_1.png', 'Loves playing fetch, very friendly with children, and knows basic commands.')">
+            <div class="pet-image-wrapper"><img class="pet-image" src="assets/images/pet_1.png" alt="Buddy"><span
+                class="adopt-tag">Adopt Me</span></div>
+            <div class="pet-info">
+              <div class="pet-name">Buddy</div>
+              <div class="pet-breed">Golden Retriever · 2 yrs</div>
+              <div class="pet-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg> Mumbai, India</div>
+            </div>
+          </div>
+          <div class="pet-card"
+            onclick="openProfileModal('Mochi', 'Tabby Cat · 1 yr', 'Kolkata, India', 'assets/images/pet_2.png', 'A quiet and curious indoor cat, looking for a peaceful home without other pets.')">
+            <div class="pet-image-wrapper"><img class="pet-image" src="assets/images/pet_2.png" alt="Mochi"><span
+                class="adopt-tag">Adopt Me</span></div>
+            <div class="pet-info">
+              <div class="pet-name">Mochi</div>
+              <div class="pet-breed">Tabby Cat · 1 yr</div>
+              <div class="pet-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg> Kolkata, India</div>
+            </div>
+          </div>
+          <div class="pet-card"
+            onclick="openProfileModal('Luna', 'Siberian Husky · 3 yrs', 'Delhi, India', 'assets/images/pet_3.png', 'High energy, loves cold weather and long runs. Needs an active family with a big yard.')">
+            <div class="pet-image-wrapper"><img class="pet-image" src="assets/images/pet_3.png" alt="Luna"><span
+                class="adopt-tag">Adopt Me</span></div>
+            <div class="pet-info">
+              <div class="pet-name">Luna</div>
+              <div class="pet-breed">Siberian Husky · 3 yrs</div>
+              <div class="pet-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg> Delhi, India</div>
+            </div>
+          </div>
+          <div class="pet-card"
+            onclick="openProfileModal('Snowbell', 'Persian Cat · 8 months', 'Bengaluru, India', 'assets/images/pet_4.png', 'A fluffy princess who loves regular grooming and lounging on soft pillows.')">
+            <div class="pet-image-wrapper"><img class="pet-image" src="assets/images/pet_4.png" alt="Snowbell"><span
+                class="adopt-tag">Adopt Me</span></div>
+            <div class="pet-info">
+              <div class="pet-name">Snowbell</div>
+              <div class="pet-breed">Persian Cat · 8 months</div>
+              <div class="pet-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg> Bengaluru, India</div>
+            </div>
+          </div>
+          <div class="pet-card"
+            onclick="openProfileModal('Pogo', 'Pug · 2 yrs', 'Chennai, India', 'assets/images/pet_pug.png', 'A little goofball with a lot of love to give. Great for apartment living.')">
+            <div class="pet-image-wrapper"><img class="pet-image" src="assets/images/pet_pug.png" alt="Pogo"><span
+                class="adopt-tag">Adopt Me</span></div>
+            <div class="pet-info">
+              <div class="pet-name">Pogo</div>
+              <div class="pet-breed">Pug · 2 yrs</div>
+              <div class="pet-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg> Chennai, India</div>
+            </div>
+          </div>
+          <div class="pet-card"
+            onclick="openProfileModal('Midnight', 'Black Cat · 3 yrs', 'Pune, India', 'assets/images/pet_black_cat.png', 'Sleek, affectionate, and very talkative. Midnight loves laser pointers and tuna treats.')">
+            <div class="pet-image-wrapper"><img class="pet-image" src="assets/images/pet_black_cat.png"
+                alt="Midnight"><span class="adopt-tag">Adopt Me</span></div>
+            <div class="pet-info">
+              <div class="pet-name">Midnight</div>
+              <div class="pet-breed">Bombay Mix · 3 yrs</div>
+              <div class="pet-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg> Pune, India</div>
+            </div>
+          </div>
+          <div class="pet-card"
+            onclick="openProfileModal('Snoopy', 'Beagle · 1 yr', 'Hyderabad, India', 'assets/images/pet_beagle.png', 'Very scent-driven and curious. Needs a secure yard and someone to take him on long scent walks.')">
+            <div class="pet-image-wrapper"><img class="pet-image" src="assets/images/pet_beagle.png" alt="Snoopy"><span
+                class="adopt-tag">Adopt Me</span></div>
+            <div class="pet-info">
+              <div class="pet-name">Snoopy</div>
+              <div class="pet-breed">Beagle · 1 yr</div>
+              <div class="pet-location"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg> Hyderabad, India</div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-nav">
+          <button class="carousel-nav-btn magnetic" id="btnCarouselPrev" aria-label="Previous Pets"><svg width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6" />
+            </svg></button>
+          <button class="carousel-nav-btn magnetic" id="btnCarouselNext" aria-label="Next Pets"><svg width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18l6-6-6-6" />
+            </svg></button>
+        </div>
+      </div>
+      <div class="step-flow reveal">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <h4>Create Account</h4>
+          <p>Sign up as a pet parent, lover, or service provider.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <h4>List a Pet</h4>
+          <p>Create a pet profile with photos, details & story.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <h4>Find a Home</h4>
+          <p>Connect with adopters and give every pet a family.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 8: ANIMAL TAGGING ========= -->
+  <section id="tagging">
+    <div class="container">
+      <div class="tagging-grid">
+        <div class="tagging-visual reveal-left">
+          <div class="tagging-image">
+            <img src="assets/images/stray_animal.png" alt="Dog with QR code collar for animal tagging" loading="lazy">
+          </div>
+          <div class="qr-container">
+            <div class="qr-scanline"></div>
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+              <rect x="10" y="10" width="30" height="30" rx="4" fill="#1A2C06" />
+              <rect x="15" y="15" width="20" height="20" rx="2" fill="#F7FBF2" />
+              <rect x="20" y="20" width="10" height="10" fill="#1A2C06" />
+              <rect x="80" y="10" width="30" height="30" rx="4" fill="#1A2C06" />
+              <rect x="85" y="15" width="20" height="20" rx="2" fill="#F7FBF2" />
+              <rect x="90" y="20" width="10" height="10" fill="#1A2C06" />
+              <rect x="10" y="80" width="30" height="30" rx="4" fill="#1A2C06" />
+              <rect x="15" y="85" width="20" height="20" rx="2" fill="#F7FBF2" />
+              <rect x="20" y="90" width="10" height="10" fill="#1A2C06" />
+              <rect x="50" y="10" width="8" height="8" fill="#1A2C06" />
+              <rect x="62" y="10" width="8" height="8" fill="#1A2C06" />
+              <rect x="50" y="25" width="8" height="8" fill="#1A2C06" />
+              <rect x="50" y="50" width="10" height="10" rx="2" fill="#6DC217" />
+              <rect x="65" y="50" width="10" height="10" fill="#1A2C06" />
+              <rect x="50" y="65" width="10" height="10" fill="#1A2C06" />
+              <rect x="80" y="55" width="8" height="8" fill="#1A2C06" />
+              <rect x="95" y="65" width="8" height="8" fill="#1A2C06" />
+              <rect x="80" y="80" width="8" height="8" fill="#4F8E10" />
+              <rect x="95" y="85" width="8" height="8" fill="#1A2C06" />
+              <rect x="80" y="100" width="8" height="8" fill="#1A2C06" />
+              <rect x="50" y="85" width="8" height="8" fill="#1A2C06" />
+            </svg>
+          </div>
+        </div>
+        <div class="tagging-text reveal-right">
+          <div class="section-label">🏷️ Animal Tagging</div>
+          <h2>Tag Every <span class="text-gradient">Tail</span></h2>
+          <p>The feature that gives our platform its name. Create digital profiles for homeless animals — attach
+            QR-coded collars so anyone can scan and learn about them, contact their caretaker, and ensure they stay
+            safe.</p>
+          <div class="tagging-motto text-gradient">Track. Protect. Connect.</div>
+          <div class="tagging-flow">
+            <span class="flow-step">📱 Scan QR</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">📋 See Profile</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">📞 Contact Caretaker</span>
+          </div>
+          <p
+            style="margin-top: var(--space-6); font-size: var(--fs-small); color: #ffffff; opacity: 0.8; font-weight: var(--fw-medium);">
+            Profile includes: local name, vaccination report, nature & temperament, stories, photos, and caretaker
+            contact.
+          </p>
+          <button class="scan-demo-btn magnetic" id="btnScanDemo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path
+                d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+              <rect x="7" y="7" width="10" height="10" rx="2" />
+            </svg>
+            Try Scanning Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 9: TAG-A-TAIL LAB ========= -->
+  <section id="lab" class="section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">🧪 Experimental</div>
+        <h2 class="glitch-text" data-text="Tag-A-Tail Lab">Tag-A-Tail <span class="text-gradient">Lab</span></h2>
+        <p>Shape the future of pet tech. Vote on features, participate in product experiments, and help us build what
+          matters most to you.</p>
+      </div>
+      <div class="lab-grid stagger-children">
+        <div class="lab-card">
+          <div class="lab-icon">🗳️</div>
+          <h4>Feature Voting</h4>
+          <p>Vote on upcoming features and prioritize what gets built next. Your voice shapes Tag-A-Tail's roadmap.</p>
+        </div>
+        <div class="lab-card">
+          <div class="lab-icon">📊</div>
+          <h4>Product Surveys</h4>
+          <p>Share your opinions on pet products, services, and IoT innovations through interactive surveys.</p>
+        </div>
+        <div class="lab-card">
+          <div class="lab-icon">🔬</div>
+          <h4>IoT Experiments</h4>
+          <p>Help us test smart collars, GPS trackers, and health monitors. Be the first to try cutting-edge pet tech.
+          </p>
+        </div>
+        <div class="lab-card">
+          <div class="lab-icon">💬</div>
+          <h4>Community Feedback</h4>
+          <p>Open discussions about the platform's future. Every suggestion is heard, every idea considered.</p>
+        </div>
+      </div>
+      <div class="timeline-bar reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 10: CTA ========= -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-content reveal">
+        <div class="section-label">🌟 Be Part of the Journey</div>
+        <h2>Join Pet Lovers Building the <span class="text-gradient">Future</span></h2>
+        <p class="cta-desc">Tag-A-Tail is more than an app — it's a movement. Be among the first to experience the
+          platform that gives every pet a voice, an identity, and a community.</p>
+        <form class="email-form" id="emailForm" onsubmit="return false;">
+          <input type="email" id="emailInput" placeholder="Enter your email address" required>
+          <button type="submit" class="btn btn-primary btn-lg magnetic" id="submitBtn">
+            <span id="btnText">Join Waitlist</span>
+            <span id="btnSuccess" style="display:none">🐾 You're In!</span>
+          </button>
+        </form>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+            </svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SECTION 11: FEEDBACK ========= -->
+  <section id="feedback" class="section-alt">
+    <div class="container container--narrow">
+      <div class="section-header reveal">
+        <div class="section-label">💬 Feedback</div>
+        <h2>We Value Your <span class="text-gradient">Voice</span></h2>
+        <p>Your insights help us build a better world for pets. Send us anonymous feedback or join our waitlist to be
+          part of the Tag-A-Tail journey.</p>
+      </div>
+
+      <div class="feedback-card glass-card reveal">
+        <form id="feedbackForm" class="feedback-form">
+          <div class="form-group">
+            <label for="feedbackMessage">Feedback</label>
+            <textarea id="feedbackMessage" name="message"
+              placeholder="What features would you love to see? How can we make Tag-A-Tail better?" rows="4"
+              required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="feedbackEmail">Share your email here (Alternative for waitlist)</label>
+            <input type="email" id="feedbackEmail" name="email" placeholder="your@email.com">
+          </div>
+          <div class="feedback-submit">
+            <button type="submit" class="btn btn-primary btn-lg magnetic" id="submitFeedbackBtn">
+              <span id="feedbackBtnText">Send Feedback</span>
+              <span id="feedbackBtnSuccess" style="display:none">🐾 Feedback Sent!</span>
+            </button>
+          </div>
+          <p class="form-note">By submitting, you're helping shape the future of pet community. Thank you!</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FOOTER ========= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+      <p class="footer-copy">Made with 🐾 by Tag-A-Tail · © 2026</p>
+    </div>
+  </footer>
+
+
+
+  <!-- Scan Demo Results Overlay -->
+  <div class="scan-overlay-backdrop" id="scanBackdrop"></div>
+  <div class="scan-overlay-result" id="scanResult">
+    <div class="scan-result-avatar">
+      <img src="assets/images/pet_1.png" alt="Buddy">
+    </div>
+    <div class="scan-result-info">
+      <h3>Buddy</h3>
+      <p>Golden Retriever · 2 yrs<br>Last seen: Mumbai, India</p>
+      <div class="scan-result-actions">
+        <button class="btn-primary" style="padding: 0.8rem;">📞 Call Owner</button>
+        <button class="btn-secondary-glass" id="closeScan">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal Backdrop -->
+  <div class="scan-overlay-backdrop" id="profileBackdrop"></div>
+  <div class="scan-overlay-result" id="profileModal" style="max-width: 500px; width: 90%; text-align: left;">
+    <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+      <div class="scan-result-avatar" style="width: 80px; height: 80px; flex-shrink: 0;">
+        <img id="profileImg" src="" alt="Pet Avatar"
+          style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+      </div>
+      <div>
+        <h3 id="profileName"
+          style="margin-bottom: 4px; font-size: 1.5rem; display: flex; align-items: center; gap: 8px;">Name</h3>
+        <p id="profileBreed" style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 2px;">Breed
+        </p>
+        <p id="profileLoc"
+          style="color: var(--color-text-secondary); font-size: 0.8rem; display: flex; align-items: center; gap: 4px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg> Location
+        </p>
+      </div>
+    </div>
+
+    <div style="background: var(--bg-page); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem;">
+      <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--color-text);">About</h4>
+      <p id="profileDesc" style="font-size: 0.85rem; line-height: 1.5; color: var(--color-text-muted);">Description</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.5rem;">
+      <div
+        style="background: rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-light); text-align: center;">
+        <div style="font-size: 1.2rem; margin-bottom: 4px;">💉</div>
+        <div style="font-size: 0.75rem; font-weight: bold; color: var(--color-text);">Vaccinated</div>
+      </div>
+      <div
+        style="background: rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-light); text-align: center;">
+        <div style="font-size: 1.2rem; margin-bottom: 4px;">🏡</div>
+        <div style="font-size: 0.75rem; font-weight: bold; color: var(--color-text);">Needs Fostering</div>
+      </div>
+    </div>
+
+    <div class="scan-result-actions" style="display: flex; gap: 0.5rem;">
+      <button class="btn btn-primary" style="flex: 1; padding: 0.8rem;">Adopt</button>
+      <button class="btn btn-secondary-glass" id="closeProfile" style="flex: 1;">Close</button>
+    </div>
+  </div>
+
+  <!-- Modern Scroll Progress & Back to Top -->
+  <div class="scroll-progress-wrap" id="scrollTop">
+    <svg class="scroll-circle" width="100%" height="100%" viewBox="-1 -1 102 102">
+      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+    </svg>
+    <div class="scroll-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
